@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адміністрування статей</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #ffc107 0%, #ff8c00 100%);
+            color: #333;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .admin-nav a {
+            padding: 0.75rem 1.5rem;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+        
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid;
+        }
+        
+        .article-card.published {
+            border-left-color: #28a745;
+        }
+        
+        .article-card.draft {
+            border-left-color: #ffc107;
+        }
+        
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-published {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-draft {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .featured-badge {
+            background: #dc3545;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+        
+        .article-content {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .article-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        
+        .article-tags {
+            margin: 1rem 0;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .article-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-edit {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-view {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-publish {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-feature {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="admin-header">
+            <h1>📚 Адміністративна панель - Статті</h1>
+            <p>Управління статтями системи</p>
+            <div style="margin-top: 1rem;">
+                <strong>Поточний адміністратор:</strong> <%= currentUser.name %> (<%= currentUser.email %>)
+            </div>
+        </div>
+        
+        <div class="admin-nav">
+            <a href="/admin/users">👥 Користувачі</a>
+            <a href="/admin/articles" class="active">📚 Статті</a>
+            <a href="/protected">🏠 Захищена область</a>
+            <a href="/">🌐 Головна</a>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" style="color: #28a745;"><%= articles.filter(a => a.status === 'published').length %></div>
+                <div class="stat-label">Опубліковані</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #ffc107;"><%= articles.filter(a => a.status === 'draft').length %></div>
+                <div class="stat-label">Чернетки</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #dc3545;"><%= articles.filter(a => a.featured).length %></div>
+                <div class="stat-label">Рекомендовані</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #007bff;"><%= articles.length %></div>
+                <div class="stat-label">Усього</div>
+            </div>
+        </div>
+        
+        <div class="articles-grid">
+            <% articles.forEach(article => { %>
+                <div class="article-card <%= article.status %>">
+                    <div class="article-header">
+                        <h3 style="margin: 0; flex: 1;">
+                            <%= article.title %>
+                            <% if (article.featured) { %>
+                                <span class="featured-badge">⭐ FEATURED</span>
+                            <% } %>
+                        </h3>
+                        <span class="status-badge status-<%= article.status %>"><%= article.status %></span>
+                    </div>
+                    
+                    <div class="article-content">
+                        <%= article.content %>
+                    </div>
+                    
+                    <div class="article-meta">
+                        <div><strong>Категорія:</strong> <%= article.category %></div>
+                        <div><strong>Автор:</strong> <%= article.metadata.author %></div>
+                        <div><strong>Час читання:</strong> <%= article.metadata.readTime %> хв</div>
+                        <div><strong>Створено:</strong> <%= new Date(article.createdAt).toLocaleDateString('uk-UA') %></div>
+                    </div>
+                    
+                    <% if (article.tags && article.tags.length > 0) { %>
+                        <div class="article-tags">
+                            <% article.tags.forEach(tag => { %>
+                                <span class="tag">#<%= tag %></span>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                    
+                    <div class="article-actions">
+                        <a href="/articles/<%= article.id %>" class="btn-small btn-view">Переглянути</a>
+                        <button class="btn-small btn-edit" onclick="editArticle('<%= article.id %>')">Редагувати</button>
+                        
+                        <% if (article.status === 'draft') { %>
+                            <button class="btn-small btn-publish" onclick="publishArticle('<%= article.id %>')">Опублікувати</button>
+                        <% } %>
+                        
+                        <% if (!article.featured) { %>
+                            <button class="btn-small btn-feature" onclick="featureArticle('<%= article.id %>')">Рекомендувати</button>
+                        <% } else { %>
+                            <button class="btn-small" style="background: #6c757d; color: white;" onclick="unfeatureArticle('<%= article.id %>')">Не рекомендувати</button>
+                        <% } %>
+                        
+                        <button class="btn-small btn-delete" onclick="deleteArticle('<%= article.id %>', '<%= article.title %>')">Видалити</button>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <button class="btn" onclick="addArticle()" style="background: #28a745;">➕ Додати нову статтю</button>
+        </div>
+    </div>
+    
+    <script>
+        function editArticle(articleId) {
+            alert(`Редагування статті ${articleId} - функція в розробці`);
+        }
+        
+        function deleteArticle(articleId, title) {
+            if (confirm(`Ви впевнені, що хочете видалити статтю "${title}"?`)) {
+                fetch(`/articles/${articleId}`, {
+                    method: 'DELETE'
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Статтю видалено успішно');
+                        location.reload();
+                    } else {
+                        alert('Помилка при видаленні статті');
+                    }
+                })
+                .catch(error => {
+                    alert('Помилка при видаленні статті');
+                });
+            }
+        }
+        
+        function publishArticle(articleId) {
+            fetch(`/articles/${articleId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    status: 'published',
+                    publishedAt: new Date().toISOString()
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Статтю опубліковано успішно');
+                    location.reload();
+                } else {
+                    alert('Помилка при публікації статті');
+                }
+            })
+            .catch(error => {
+                alert('Помилка при публікації статті');
+            });
+        }
+        
+        function featureArticle(articleId) {
+            fetch(`/articles/${articleId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    featured: true
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Статтю додано до рекомендованих');
+                    location.reload();
+                } else {
+                    alert('Помилка при додаванні до рекомендованих');
+                }
+            })
+            .catch(error => {
+                alert('Помилка при додаванні до рекомендованих');
+            });
+        }
+        
+        function unfeatureArticle(articleId) {
+            fetch(`/articles/${articleId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    featured: false
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Статтю видалено з рекомендованих');
+                    location.reload();
+                } else {
+                    alert('Помилка при видаленні з рекомендованих');
+                }
+            })
+            .catch(error => {
+                alert('Помилка при видаленні з рекомендованих');
+            });
+        }
+        
+        function addArticle() {
+            alert('Додавання нової статті - функція в розробці');
+        }
+    </script>
+</body>
+</html>

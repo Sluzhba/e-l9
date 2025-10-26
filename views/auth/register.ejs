@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background: #218838;
+        }
+        
+        .alert {
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .auth-links {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .auth-links a {
+            color: #007bff;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+        
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .password-requirements {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid #17a2b8;
+            margin-bottom: 1rem;
+        }
+        
+        .password-requirements h4 {
+            margin: 0 0 0.5rem 0;
+            color: #17a2b8;
+            font-size: 0.9rem;
+        }
+        
+        .password-requirements ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        
+        .password-requirements li {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #333;">Реєстрація</h2>
+            
+            <% if (error && error.length > 0) { %>
+                <div class="alert alert-danger">
+                    <% error.forEach(function(msg) { %>
+                        <%= msg %>
+                    <% }); %>
+                </div>
+            <% } %>
+            
+            <% if (success && success.length > 0) { %>
+                <div class="alert alert-success">
+                    <% success.forEach(function(msg) { %>
+                        <%= msg %>
+                    <% }); %>
+                </div>
+            <% } %>
+            
+            <div class="password-requirements">
+                <h4>📋 Вимоги до пароля:</h4>
+                <ul>
+                    <li>Мінімум 6 символів</li>
+                    <li>Хоча б одна велика літера</li>
+                    <li>Хоча б одна мала літера</li>
+                    <li>Хоча б одна цифра</li>
+                </ul>
+            </div>
+            
+            <form action="/register" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Повне ім'я:</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        required
+                        placeholder="Іван Іванович Іванов"
+                        value="<%= formData.name || '' %>"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required
+                        placeholder="ivan.ivanov@example.com"
+                        value="<%= formData.email || '' %>"
+                    >
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Пароль:</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            placeholder="Мінімум 6 символів"
+                            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{6,}$"
+                            title="Пароль повинен містити мінімум 6 символів, включаючи велику літеру, малу літеру та цифру"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Підтвердіть пароль:</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            required
+                            placeholder="Повторіть пароль"
+                        >
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Вік:</label>
+                        <input 
+                            type="number" 
+                            id="age" 
+                            name="age" 
+                            min="18" 
+                            max="120"
+                            placeholder="25"
+                            value="<%= formData.age || '' %>"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Роль:</label>
+                        <select id="role" name="role">
+                            <option value="user" <%= formData.role === 'user' ? 'selected' : '' %>>Користувач</option>
+                            <option value="moderator" <%= formData.role === 'moderator' ? 'selected' : '' %>>Модератор</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон (опціонально):</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="+380 50 123 45 67"
+                        value="<%= formData.phone || '' %>"
+                    >
+                </div>
+                
+                <button type="submit" class="btn">Створити обліковий запис</button>
+            </form>
+            
+            <div class="auth-links">
+                <a href="/login">Вже маєте обліковий запис?</a> |
+                <a href="/">На головну</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Перевірка збігу паролів
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (password !== confirmPassword) {
+                this.setCustomValidity('Паролі не збігаються');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+        
+        // Перевірка паролю в реальному часі
+        document.getElementById('password').addEventListener('input', function() {
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const confirmInput = document.getElementById('confirmPassword');
+            
+            if (confirmPassword && this.value !== confirmPassword) {
+                confirmInput.setCustomValidity('Паролі не збігаються');
+            } else {
+                confirmInput.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>

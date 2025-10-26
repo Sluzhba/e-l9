@@ -1,0 +1,48 @@
+services:
+  # Express додаток
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/express_app
+      - PORT=3000
+      - SESSION_SECRET=change_this_in_production
+    depends_on:
+      - mongodb
+    volumes:
+      # Синхронізація коду між локальною системою та контейнером
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # MongoDB сервіс
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+      - MONGO_INITDB_DATABASE=express_app
+    ports:
+      - "27017:27017"
+    volumes:
+      # Збереження даних MongoDB
+      - mongodb_data:/data/db
+      # Ініціалізаційні скрипти (опціонально)
+      - ./mongo-init:/docker-entrypoint-initdb.d
+    networks:
+      - app-network
+
+# Volumes для збереження даних
+volumes:
+  mongodb_data:
+
+# Мережа для комунікації між сервісами
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,55 @@
+{
+  "name": "express-passport-auth-system",
+  "version": "1.0.0",
+  "description": "Повнофункціональний Express.js сервер з Passport.js автентифікацією, MongoDB Atlas інтеграцією, EJS шаблонами та адміністративною панеллю",
+  "main": "src/server.mjs",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "express",
+    "passport",
+    "mongodb",
+    "mongoose",
+    "atlas",
+    "authentication",
+    "ejs",
+    "nodejs",
+    "sessions",
+    "admin-panel"
+  ],
+  "author": "Node.js Developer",
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@vitest/coverage-v8": "3.1.1",
+    "jsdom": "^26.1.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.1.0",
+    "vitest": "^3.1.1"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "celebrate": "^15.0.3",
+    "chalk": "^5.6.2",
+    "connect-flash": "^0.1.1",
+    "connect-mongo": "^5.1.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "joi": "^18.0.1",
+    "mongoose": "^8.19.1",
+    "node-fetch": "^3.3.2",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pug": "^3.0.3",
+    "typescript": "^5.8.3"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "nodemon src/server.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "demo": "node showcase-demo.mjs",
+    "showcase": "node showcase-demo.mjs"
+  }
+}

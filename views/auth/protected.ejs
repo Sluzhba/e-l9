@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Захищена область</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .protected-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .user-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .user-info h2 {
+            margin: 0 0 1rem 0;
+            font-size: 2rem;
+        }
+        
+        .user-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .user-detail {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .user-detail strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .role-admin {
+            background: #ffd700;
+            color: #333;
+        }
+        
+        .role-user {
+            background: #28a745;
+            color: white;
+        }
+        
+        .role-moderator {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .action-card.users {
+            border-left-color: #007bff;
+        }
+        
+        .action-card.articles {
+            border-left-color: #28a745;
+        }
+        
+        .action-card.admin {
+            border-left-color: #ffc107;
+        }
+        
+        .action-card h3 {
+            margin: 0 0 1rem 0;
+            color: #333;
+        }
+        
+        .action-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .logout-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .session-info {
+            background: #e9ecef;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+        
+        .access-restricted {
+            opacity: 0.6;
+            pointer-events: none;
+            position: relative;
+        }
+        
+        .access-restricted::after {
+            content: "🔒 Тільки для адміністраторів";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(220, 53, 69, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="protected-container">
+            <div class="user-info">
+                <h2>Вітаємо, <%= user.name %>! 👋</h2>
+                <p>Ви успішно увійшли в захищену область системи.</p>
+                
+                <div class="user-details">
+                    <div class="user-detail">
+                        <strong>Email:</strong>
+                        <%= user.email %>
+                    </div>
+                    <div class="user-detail">
+                        <strong>Роль:</strong>
+                        <span class="role-badge role-<%= user.role %>"><%= user.role %></span>
+                    </div>
+                    <% if (user.age) { %>
+                    <div class="user-detail">
+                        <strong>Вік:</strong>
+                        <%= user.age %> років
+                    </div>
+                    <% } %>
+                    <% if (user.phone) { %>
+                    <div class="user-detail">
+                        <strong>Телефон:</strong>
+                        <%= user.phone %>
+                    </div>
+                    <% } %>
+                    <div class="user-detail">
+                        <strong>Дата реєстрації:</strong>
+                        <%= new Date(user.createdAt).toLocaleDateString('uk-UA') %>
+                    </div>
+                    <div class="user-detail">
+                        <strong>ID користувача:</strong>
+                        <code><%= user.id %></code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-cards">
+                <div class="action-card users">
+                    <h3>👥 Управління користувачами</h3>
+                    <p>Перегляд списку користувачів, їх профілів та деталей. Доступно для всіх авторизованих користувачів.</p>
+                    <a href="/users" class="btn">Переглянути користувачів</a>
+                    <a href="/demo/users" class="btn btn-secondary">Демо користувачі</a>
+                </div>
+                
+                <div class="action-card articles">
+                    <h3>📝 Управління статтями</h3>
+                    <p>Перегляд та управління статтями в системі. Створення та редагування доступне тільки адміністраторам.</p>
+                    <a href="/articles" class="btn btn-success">Переглянути статті</a>
+                    <a href="/demo/articles" class="btn btn-secondary">Демо статті</a>
+                </div>
+                
+                <div class="action-card admin <%= user.role !== 'admin' ? 'access-restricted' : '' %>">
+                    <h3>⚙️ Адміністративна панель</h3>
+                    <p>Розширені функції управління системою, створення та редагування контенту. Доступно тільки адміністраторам.</p>
+                    <% if (user.role === 'admin') { %>
+                        <a href="/admin/users" class="btn btn-warning">Управління користувачами</a>
+                        <a href="/admin/articles" class="btn btn-warning">Управління статтями</a>
+                    <% } %>
+                </div>
+            </div>
+            
+            <div class="logout-section">
+                <h3>Інформація про сесію</h3>
+                <div class="session-info">
+                    <strong>Сесія активна:</strong> <%= new Date().toLocaleString('uk-UA') %><br>
+                    <strong>Роль:</strong> <%= user.role %><br>
+                    <strong>Права доступу:</strong> 
+                    <%= user.role === 'admin' ? 'Повний доступ до всіх функцій' : 
+                        user.role === 'moderator' ? 'Перегляд та модерація контенту' : 
+                        'Базовий перегляд контенту' %>
+                </div>
+                
+                <p>Для виходу з системи натисніть кнопку нижче:</p>
+                
+                <form action="/logout" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Вийти з системи</button>
+                </form>
+                
+                <a href="/" class="btn btn-secondary">На головну</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

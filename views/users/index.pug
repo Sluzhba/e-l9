@@ -1,0 +1,58 @@
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Список користувачів
+    link(rel="stylesheet", href="/css/styles.css")
+  body
+    .container.fade-in
+      h1 👥 Список користувачів
+      
+      .nav-links
+        a.nav-link(href="/") 🏠 Головна
+        a.nav-link(href="/demo/articles") 📝 Статті (ДЕМО)
+      
+      if users && users.length > 0
+        .users-grid
+          each user in users
+            .card.user-card
+              h2= user.name
+              .user-info
+                .user-detail
+                  strong Email:
+                  span.text-break= user.email
+                
+                .user-detail
+                  strong Вік:
+                  span= user.age + ' років'
+                
+                .user-detail(class=`role-${user.role}`)
+                  strong Роль:
+                  span= user.role === 'admin' ? 'Адміністратор' : 'Користувач'
+                
+                .user-detail
+                  strong Телефон:
+                  span.text-break= user.phone
+                
+                if user.preferences
+                  .user-detail.user-preferences
+                    strong Налаштування:
+                    .preferences-list
+                      .preference-item Тема: #{user.preferences.theme === 'light' ? 'Світла' : 'Темна'}
+                      .preference-item Мова: #{user.preferences.language === 'uk' ? 'Українська' : user.preferences.language}
+                      .preference-item Сповіщення: #{user.preferences.notifications ? 'Увімк' : 'Вимк'}
+                
+                .user-detail
+                  strong Дата створення:
+                  span= new Date(user.createdAt).toLocaleDateString('uk-UA')
+              
+              .nav-links
+                a.nav-link(href=`/demo/users/${user.id}`) 👁️ Детальніше
+      else
+        .card
+          h2 😔 Користувачі не знайдені
+          p Список користувачів порожній або не вдалося завантажити дані.
+          
+      .nav-links
+        a.nav-link(href="/") 🏠 На головну

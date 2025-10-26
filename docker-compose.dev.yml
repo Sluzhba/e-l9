@@ -1,0 +1,42 @@
+services:
+  # Express додаток (для розробки)
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.development
+    depends_on:
+      - mongodb
+    volumes:
+      # Синхронізація коду для live reload
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # MongoDB сервіс
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_dev
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_DATABASE=express_app_dev
+    ports:
+      - "27017:27017"
+    volumes:
+      # Збереження даних MongoDB для розробки
+      - mongodb_dev_data:/data/db
+    networks:
+      - app-network
+
+# Volumes для збереження даних
+volumes:
+  mongodb_dev_data:
+
+# Мережа для комунікації між сервісами
+networks:
+  app-network:
+    driver: bridge

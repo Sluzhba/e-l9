@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ласкаво просимо - Express додаток з Passport.js</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .auth-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .auth-btn {
+            padding: 0.75rem 2rem;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .auth-btn:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .auth-btn.primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .auth-btn.primary:hover {
+            background: transparent;
+            color: white;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid;
+            transition: transform 0.2s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .feature-card.auth {
+            border-left-color: #667eea;
+        }
+        
+        .feature-card.demo {
+            border-left-color: #28a745;
+        }
+        
+        .feature-card.protected {
+            border-left-color: #ffc107;
+        }
+        
+        .credentials-box {
+            background: #fff;
+            color: #333;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: 'Segoe UI', sans-serif;
+            border: 2px solid #28a745;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .credentials-box strong {
+            color: #155724;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-new {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-protected {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .status-demo {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .status-mongodb {
+            background: #47A248;
+            color: white;
+        }
+        
+        .feature-card.mongodb {
+            border-left-color: #47A248;
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <h1>🚀 Express додаток з Passport.js авторизацією</h1>
+        
+        <div class="auth-section">
+            <h2>� Увійдіть або зареєструйтесь</h2>
+            <p>Скористайтесь системою авторизації з Passport.js та Express Sessions</p>
+            <div class="auth-buttons">
+                <a href="/login" class="auth-btn primary">Увійти</a>
+                <a href="/register" class="auth-btn">Реєстрація</a>
+                <a href="/protected" class="auth-btn">Захищена область</a>
+            </div>
+            
+            <div class="credentials-box">
+                <strong>🧪 Тестові облікові записи:</strong><br>
+                👤 Користувач: oleksandr.ivanov@example.com / Password123<br>
+                👑 Адміністратор: olena.petrenko@example.com / Admin123
+            </div>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card auth">
+                <h3>🆕 Нова функціональність <span class="status-badge status-new">NEW</span></h3>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Passport.js</strong> - автентифікація користувачів</li>
+                    <li><strong>Express Sessions</strong> - управління сесіями</li>
+                    <li><strong>Локальна стратегія</strong> - email/пароль</li>
+                    <li><strong>bcrypt</strong> - хешування паролів</li>
+                    <li><strong>Контроль доступу</strong> - ролі користувачів</li>
+                </ul>
+                <div class="nav-links" style="margin-top: 1rem;">
+                    <a class="nav-link" href="/login">Увійти в систему</a>
+                    <a class="nav-link" href="/register">Створити обліковий запис</a>
+                </div>
+            </div>
+            
+            <div class="feature-card demo">
+                <h3>🎯 Демо сторінки <span class="status-badge status-demo">DEMO</span></h3>
+                <p>Сторінки без авторизації для тестування шаблонізаторів:</p>
+                <ul style="line-height: 1.8;">
+                    <li><strong>PUG</strong> - для сторінок користувачів</li>
+                    <li><strong>EJS</strong> - для сторінок статей</li>
+                    <li><strong>CSS стилі</strong> - красивий дизайн</li>
+                    <li><strong>Валідація</strong> - Joi схеми</li>
+                </ul>
+                <div class="nav-links" style="margin-top: 1rem;">
+                    <a class="nav-link" href="/demo/users">👥 Користувачі (PUG)</a>
+                    <a class="nav-link" href="/demo/articles">📚 Статті (EJS)</a>
+                </div>
+            </div>
+            
+            <div class="feature-card protected">
+                <h3>🔒 Захищені маршрути <span class="status-badge status-protected">AUTH</span></h3>
+                <p>Потребують авторизації через Passport.js:</p>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Користувачі</strong> - управління профілями</li>
+                    <li><strong>Статті</strong> - перегляд та управління</li>
+                    <li><strong>Адміністративна панель</strong> - тільки для адмінів</li>
+                    <li><strong>Контроль ролей</strong> - user/admin привілеї</li>
+                </ul>
+                <div class="nav-links" style="margin-top: 1rem;">
+                    <a class="nav-link" href="/users" style="opacity: 0.6;">👥 Користувачі</a>
+                    <a class="nav-link" href="/articles" style="opacity: 0.6;">📚 Статті</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                    ⚠️ Потрібна авторизація для доступу
+                </p>
+            </div>
+            
+            <div class="feature-card mongodb">
+                <h3>🍃 MongoDB Atlas <span class="status-badge status-mongodb">NEW</span></h3>
+                <p>Інтеграція з MongoDB Atlas - дані з хмарної бази:</p>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Mongoose</strong> - ODM для MongoDB</li>
+                    <li><strong>Atlas Cloud</strong> - хмарна база даних</li>
+                    <li><strong>Схеми та моделі</strong> - структуровані дані</li>
+                    <li><strong>CRUD операції</strong> - читання даних</li>
+                </ul>
+                <div class="nav-links" style="margin-top: 1rem;">
+                    <a class="nav-link" href="/mongodb/seed">🌱 Заповнити базу</a>
+                    <a class="nav-link" href="/mongodb/published-articles">📰 Опубліковані статті</a>
+                    <a class="nav-link" href="/mongodb/users" style="opacity: 0.6;">👥 Користувачі MongoDB</a>
+                    <a class="nav-link" href="/mongodb/articles" style="opacity: 0.6;">📚 Статті MongoDB</a>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                    ⚠️ Для перегляду даних потрібна авторизація
+                </p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>✨ Функції системи авторизації</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <h4>🔐 Автентифікація</h4>
+                    <ul style="font-size: 0.9rem; line-height: 1.6;">
+                        <li>Passport.js Local Strategy</li>
+                        <li>bcrypt хешування паролів</li>
+                        <li>Express Sessions</li>
+                        <li>httpOnly cookies</li>
+                    </ul>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <h4>👥 Управління користувачами</h4>
+                    <ul style="font-size: 0.9rem; line-height: 1.6;">
+                        <li>Реєстрація нових користувачів</li>
+                        <li>Логін/логаут</li>
+                        <li>Профілі користувачів</li>
+                        <li>Серіалізація сесій</li>
+                    </ul>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <h4>🛡️ Контроль доступу</h4>
+                    <ul style="font-size: 0.9rem; line-height: 1.6;">
+                        <li>Ролі: user, admin, moderator</li>
+                        <li>Захищені маршрути</li>
+                        <li>Middleware авторизації</li>
+                        <li>Перевірка прав доступу</li>
+                    </ul>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <h4>📊 Моніторинг</h4>
+                    <ul style="font-size: 0.9rem; line-height: 1.6;">
+                        <li>Кольорове логування</li>
+                        <li>Відстеження сесій</li>
+                        <li>Аудит входів/виходів</li>
+                        <li>Помилки авторизації</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список статей</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container fade-in">
+        <h1>📚 Список статей</h1>
+        
+        <div class="nav-links">
+            <a class="nav-link" href="/">🏠 Головна</a>
+            <a class="nav-link" href="/demo/users">👥 Користувачі (ДЕМО)</a>
+        </div>
+        
+        <% if (articles && articles.length > 0) { %>
+            <div class="articles-grid">
+                <% articles.forEach(function(article) { %>
+                    <div class="card article-card">
+                        <div class="article-header">
+                            <h2 class="article-title"><%= article.title %></h2>
+                            <div class="article-meta">
+                                <span class="meta-item category">
+                                    📂 <%= article.category.charAt(0).toUpperCase() + article.category.slice(1) %>
+                                </span>
+                                <span class="meta-item status status-<%= article.status %>">
+                                    <%= article.status === 'published' ? '✅ Опубліковано' : '📝 Чернетка' %>
+                                </span>
+                                <% if (article.featured) { %>
+                                    <span class="meta-item featured">⭐ Рекомендована</span>
+                                <% } %>
+                                <% if (article.metadata && article.metadata.readTime) { %>
+                                    <span class="meta-item">⏱️ <%= article.metadata.readTime %> хв читання</span>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="article-content">
+                            <%= article.content.length > 150 ? article.content.substring(0, 150) + '...' : article.content %>
+                        </div>
+                        
+                        <% if (article.tags && article.tags.length > 0) { %>
+                            <div class="article-tags">
+                                <% article.tags.forEach(function(tag) { %>
+                                    <span class="tag">#<%= tag %></span>
+                                <% }); %>
+                            </div>
+                        <% } %>
+                        
+                        <div class="article-meta" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                            <% if (article.metadata && article.metadata.author) { %>
+                                <span class="meta-item">👤 <%= article.metadata.author %></span>
+                            <% } %>
+                            <span class="meta-item">
+                                📅 <%= new Date(article.publishedAt || article.createdAt).toLocaleDateString('uk-UA') %>
+                            </span>
+                        </div>
+                        
+                        <div class="nav-links">
+                            <a class="nav-link" href="/demo/articles/<%= article.id %>">📖 Читати повністю</a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div class="card">
+                <h2>😔 Статті не знайдені</h2>
+                <p>Список статей порожній або не вдалося завантажити дані.</p>
+            </div>
+        <% } %>
+        
+        <div class="nav-links">
+            <a class="nav-link" href="/">🏠 На головну</a>
+        </div>
+    </div>
+</body>
+</html>

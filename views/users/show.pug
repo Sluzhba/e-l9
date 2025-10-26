@@ -1,0 +1,64 @@
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= `Користувач: ${user.name}`
+    link(rel="stylesheet", href="/css/styles.css")
+  body
+    .container.fade-in
+      h1 👤 Профіль користувача
+      
+      .nav-links
+        a.nav-link(href="/") 🏠 Головна
+        a.nav-link(href="/demo/users") 👥 Усі користувачі
+        a.nav-link(href="/demo/articles") 📝 Статті (ДЕМО)
+      
+      if user
+        .card.user-card
+          h2= user.name
+          .user-info
+            .user-detail
+              strong ID користувача:
+              span= user.id
+            
+            .user-detail
+              strong Email адреса:
+              span.text-break= user.email
+            
+            .user-detail
+              strong Вік:
+              span= user.age + ' років'
+            
+            .user-detail(class=`role-${user.role}`)
+              strong Роль у системі:
+              span= user.role === 'admin' ? 'Адміністратор' : 'Користувач'
+            
+            .user-detail
+              strong Номер телефону:
+              span.text-break= user.phone
+            
+            if user.preferences
+              .user-detail.user-preferences
+                strong Користувацькі налаштування:
+                .preferences-list
+                  .preference-item Кольорова тема: #{user.preferences.theme === 'light' ? 'Світла' : 'Темна'}
+                  .preference-item Мова інтерфейсу: #{user.preferences.language === 'uk' ? 'Українська' : user.preferences.language}
+                  .preference-item Сповіщення: #{user.preferences.notifications ? 'Увімкнені' : 'Вимкнені'}
+            
+            .user-detail
+              strong Дата реєстрації:
+              span.text-break= new Date(user.createdAt).toLocaleString('uk-UA')
+            
+            if user.updatedAt
+              .user-detail
+                strong Останнє оновлення:
+                span.text-break= new Date(user.updatedAt).toLocaleString('uk-UA')
+      else
+        .card
+          h2 😔 Користувач не знайдений
+          p Користувач з вказаним ID не існує або був видалений.
+          
+      .nav-links
+        a.nav-link(href="/demo/users") ← Назад до списку
+        a.nav-link(href="/") 🏠 На головну
